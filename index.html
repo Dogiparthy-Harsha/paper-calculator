@@ -72,18 +72,18 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="rate">Rate per kg</label>
-                        <div class="input-wrapper">
-                            <input type="number" id="rate" name="rate" step="0.01" required placeholder="Enter rate">
-                            <span class="input-unit">₹</span>
-                        </div>
-                    </div>
-
-                    <div class="input-group">
                         <label for="gsm">GSM</label>
                         <div class="input-wrapper">
                             <input type="number" id="gsm" name="gsm" step="0.01" required placeholder="Enter GSM">
                             <span class="input-unit">g/m²</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rate">Rate per kg</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="rate" name="rate" step="0.01" required placeholder="Enter rate">
+                            <span class="input-unit">₹</span>
                         </div>
                     </div>
                 </div>
@@ -101,6 +101,23 @@
         <div class="results-container" id="results-container">
             <div class="results-card">
                 <div class="result-item">
+                    <div class="result-icon pwt-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M9 12H15M9 16H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L18.7071 8.70711C18.8946 8.89464 19 9.149 19 9.41421V19C19 20.1046 18.1046 21 17 21Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="result-content">
+                        <h3 class="result-label">Sheet Rate</h3>
+                        <p class="result-value" id="sheet-value">—</p>
+                        <p class="result-unit">₹</p>
+                    </div>
+                </div>
+
+                <div class="result-divider"></div>
+
+                <div class="result-item">
                     <div class="result-icon rate-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <path
@@ -115,25 +132,7 @@
                         <p class="result-unit">₹</p>
                     </div>
                 </div>
-
-                <div class="result-divider"></div>
-
-                <div class="result-item">
-                    <div class="result-icon pwt-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M9 12H15M9 16H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L18.7071 8.70711C18.8946 8.89464 19 9.149 19 9.41421V19C19 20.1046 18.1046 21 17 21Z"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <div class="result-content">
-                        <h3 class="result-label">Sheet Rate</h3>
-                        <p class="result-value" id="sheet-value">—</p>
-                        <p class="result-unit">₹</p>
-                    </div>
-                </div>
             </div>
-
         </div>
     </div>
 
