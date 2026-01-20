@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Calculator - Professional Weight & Rate Calculator</title>
+    <meta name="description"
+        content="Calculate paper weight and ream rate with precision using our professional paper calculator tool">
+
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Paper Calc">
+    <link rel="apple-touch-icon" href="icon-512.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="12" fill="url(#logo-gradient)" />
+                    <path
+                        d="M12 15C12 13.3431 13.3431 12 15 12H25C26.6569 12 28 13.3431 28 15V25C28 26.6569 26.6569 28 25 28H15C13.3431 28 12 26.6569 12 25V15Z"
+                        stroke="white" stroke-width="2" />
+                    <path d="M16 20H24M20 16V24" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Paper Calculator</h1>
+            </div>
+            <p class="subtitle">Professional Weight & Rate Calculation Tool</p>
+        </header>
+
+        <div class="calculator-card">
+            <div class="card-header">
+                <h2>Input Parameters</h2>
+                <div class="header-decoration"></div>
+            </div>
+
+            <form id="calculator-form" class="calculator-form">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="length">Length (L)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="length" name="length" step="0.01" required
+                                placeholder="Enter length">
+                            <span class="input-unit">cm</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="width">Width (W)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="width" name="width" step="0.01" required placeholder="Enter width">
+                            <span class="input-unit">cm</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rate">Rate per kg</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="rate" name="rate" step="0.01" required placeholder="Enter rate">
+                            <span class="input-unit">₹</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="gsm">GSM</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="gsm" name="gsm" step="0.01" required placeholder="Enter GSM">
+                            <span class="input-unit">g/m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="calculate-btn" id="calculate-btn">
+                    <span class="btn-text">Calculate</span>
+                    <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <div class="results-container" id="results-container">
+            <div class="results-card">
+                <div class="result-item">
+                    <div class="result-icon pwt-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M9 12H15M9 16H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L18.7071 8.70711C18.8946 8.89464 19 9.149 19 9.41421V19C19 20.1046 18.1046 21 17 21Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="result-content">
+                        <h3 class="result-label">Sheet Rate</h3>
+                        <p class="result-value" id="sheet-value">—</p>
+                        <p class="result-unit">₹</p>
+                    </div>
+                </div>
+
+                <div class="result-divider"></div>
+
+                <div class="result-item">
+                    <div class="result-icon rate-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 2V6M12 18V22M6 12H2M22 12H18M19.07 19.07L16.24 16.24M7.76 7.76L4.93 4.93M19.07 4.93L16.24 7.76M7.76 16.24L4.93 19.07"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="result-content">
+                        <h3 class="result-label">Ream Rate</h3>
+                        <p class="result-value" id="ream-value">—</p>
+                        <p class="result-unit">₹</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then((registration) => {
+                        console.log('✅ Service Worker registered successfully:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('❌ Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
